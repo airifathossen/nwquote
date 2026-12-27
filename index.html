@@ -256,6 +256,7 @@ svg path+path{animation-duration:6s;animation-direction:alternate-reverse}
     <label>Date color<input type="color" id="dc"></label>
     <label>Waves<input type="checkbox" id="waves"></label>
     <label>Aurora glow<input type="checkbox" id="aurora"></label>
+    <label>Card up ↕ down<input type="range" id="cardy" min="-60" max="60" step="1"></label>
     <label>Background<select id="back"><option value="#191919">Notion Dark</option><option value="#ffffff">Notion Light</option><option value="transparent">Transparent</option></select></label>
     <label>Font<select id="font"><option value="Georgia,serif">Classic</option><option value="system-ui,sans-serif">Modern</option><option value="cursive">Handwriting</option><option value="monospace">Typewriter</option></select></label>
     <label>Corner roundness<input type="range" id="radius" min="0" max="40" step="2"></label>
@@ -335,7 +336,7 @@ const $=id=>document.getElementById(id);
 let i,day;
 
 const T=[["#231d57","#3b3384","#6a4a8c","#ff7a5f"],["#0b2447","#19376d","#2e6f8e","#7ee8d6"],["#4a1942","#893168","#d9704c","#ffd166"],["#0f2a1d","#1f4d36","#4f7a52","#f2c572"],["#191919","#202020","#2a2a2a","#e06c9f"],["#3a0d0d","#8c1c13","#d1603d","#ffe08a"],["#062c30","#05595b","#1aa39a","#ffd56b"],["#2b1055","#7597de","#d387c0","#ffe66d"],["#3e2723","#6d4c41","#a1887f","#ffcc80"],["#000428","#004e92","#00a8cc","#ff9f68"],["#1b1e2b","#1f2333","#242940","#f29e86"]];
-const D={style:"none",dx:"210",dy:"241",photo:"",dim:"40",waves:"1",onlyMine:"0",dc:"#ff7a5f",aurora:"0",who:"",reveal:"words",flow:"0",bg:"",cat:"all",part:"none",amount:"25",trans:"fade",speed:"45",tc:"#ffffff",align:"center",italic:"0",glow:"1",prog:"1",mins:"25",theme:"0",scale:"100",size:"115",title:"TODAY'S THOUGHT",own:"",moon:"1",star:"1",useCustom:"0",c1:"#231d57",c2:"#6a4a8c",ac:"#ff7a5f",back:"#191919",font:"Georgia,serif",radius:"26",auto:"20",pin:"",ev:"",evd:"",onlyFav:"0",anim:"1",fx:"0",dateOn:"1"};
+const D={cardy:"0",style:"none",dx:"210",dy:"241",photo:"",dim:"40",waves:"1",onlyMine:"0",dc:"#ff7a5f",aurora:"0",who:"",reveal:"words",flow:"0",bg:"",cat:"all",part:"none",amount:"25",trans:"fade",speed:"45",tc:"#ffffff",align:"center",italic:"0",glow:"1",prog:"1",mins:"25",theme:"0",scale:"100",size:"115",title:"TODAY'S THOUGHT",own:"",moon:"1",star:"1",useCustom:"0",c1:"#231d57",c2:"#6a4a8c",ac:"#ff7a5f",back:"#191919",font:"Georgia,serif",radius:"26",auto:"20",pin:"",ev:"",evd:"",onlyFav:"0",anim:"1",fx:"0",dateOn:"1"};
 const CHK={waves:'waves',onlyMine:'onlyMine',aurora:'aurora',flow:'flow',italic:'italic',glow:'glow',prog:'prog',moon:'moonOn',star:'starOn',useCustom:'useCustom',onlyFav:'onlyFav',anim:'anim',fx:'fx',dateOn:'dateOn'};
 const F=Object.keys(D).filter(k=>!CHK[k]&&k!=='pin'&&k!=='photo');
 
@@ -403,7 +404,9 @@ function tick(){progress();if(!end)return;left=Math.max(0,Math.round((end-Date.n
   if(!left){end=0;tmText();$('fstate').textContent='✓ DONE!';$('tm').textContent='✓ Done!';burst('★');return;}tmText();}
 function burst(ch){for(let n=0;n<10;n++){const h=document.createElement('span');h.className='burst';h.textContent=ch;h.style.setProperty('--x',(Math.random()*90-30)+'px');h.style.setProperty('--y',(-30-Math.random()*80)+'px');$('card').appendChild(h);setTimeout(()=>h.remove(),1000);}}
 function go(step){if(C.pin){C.pin='';store();}$('mid').classList.add('out');setTimeout(()=>{i=(i+step+Q.length)%Q.length;show();$('mid').classList.remove('out')},300)}
-function fit(){const k=Math.min(innerWidth/420,innerHeight/272,C.scale/100*412/420);$('card').style.transform=`translate(-50%,0) scale(${k})`;}
+function fit(){const k=Math.min(innerWidth/420,innerHeight/272,C.scale/100*412/420);const spare=Math.max(0,innerHeight-272*k);
+  $('card').style.top=Math.min(spare,Math.max(0,spare/2-11+ +C.cardy))+'px';
+  $('card').style.transform=`translate(-50%,0) scale(${k})`;}
 addEventListener('resize',fit);
 function title(){
   let t=C.title;const e=Date.parse(C.evd+'T00:00:00');
@@ -440,7 +443,7 @@ for(let k=0;k<8;k++){const f=document.createElement('span');f.className='fly';f.
 for(let k=0;k<16;k++){const s=document.createElement('span');s.className='star';const z=Math.random()*2+1;
 s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*65}%;animation-delay:${Math.random()*3}s`;$('card').appendChild(s);}
 
-const TABS={'🎨 Look':['theme','dx','dy','dc','waves','aurora','useCustom','c1','c2','ac','back','file','thumbs','dim','bg','flow','radius','scale','glow','prog'],
+const TABS={'🎨 Look':['theme','dx','dy','dc','waves','aurora','useCustom','c1','c2','ac','back','file','thumbs','dim','bg','flow','radius','scale','cardy','glow','prog'],
  '✍️ Text':['who','title','cat','nq','addq','own','onlyMine','onlyFav','font','size','tc','align','italic'],
  '✨ Effects':['reveal','style','speed','trans','part','amount','anim','fx','moonOn','starOn'],
  '⏱ Tools':['auto','ev','evd','mins','dateOn']};
