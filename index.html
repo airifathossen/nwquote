@@ -182,6 +182,40 @@ svg path+path{animation-duration:6s;animation-direction:alternate-reverse}
 #panel .thumbs button{position:absolute;top:-6px;right:-6px;width:17px;height:17px;padding:0;margin:0;font-size:9px;border-radius:50%;background:#000;color:#fff}
 #panel input[type=file]{width:65%;font-size:11px}
 .card.photo>svg{opacity:.4}.photo .moon,.photo .star{display:none}
+.card{padding-bottom:8px}
+.card{padding-bottom:5px}.pill{padding:6px 18px}
+.card .pill{position:absolute;left:0;right:0;bottom:18px;margin:0 auto;width:max-content}
+.card .pill{position:absolute;right:auto;bottom:auto;margin:0;white-space:nowrap;translate:-50% -50%;padding:6px 16px;color:#231d57;box-shadow:none;cursor:grab;touch-action:none;z-index:3}
+.card .pill:active{cursor:grabbing}
+.wd{display:inline-block;white-space:nowrap}.l{display:inline-block}.l i{display:inline-block;font-style:inherit}
+.rv-words .l,.rv-letters .l,.rv-type .l,.rv-blur .l,.rv-drop .l,.rv-bounce .l,.rv-zoom .l,.rv-flipin .l,.rv-slidein .l,.rv-spin .l{animation-fill-mode:both;animation-duration:.6s}
+.rv-words .l{animation-name:up;animation-duration:.9s}.rv-letters .l{animation-name:r-fade}.rv-type .l{animation-name:r-fade;animation-duration:.01s}
+.rv-blur .l{animation-name:r-blur;animation-duration:1s}.rv-drop .l{animation-name:r-drop}.rv-bounce .l{animation-name:r-bounce;animation-duration:.9s}
+.rv-zoom .l{animation-name:r-zoom}.rv-flipin .l{animation-name:r-flip;animation-duration:.8s}.rv-slidein .l{animation-name:r-slide}.rv-spin .l{animation-name:r-spin;animation-duration:.8s}
+@keyframes r-fade{from{opacity:0}}
+@keyframes r-blur{from{opacity:0;filter:blur(10px)}}
+@keyframes r-drop{from{opacity:0;transform:translateY(-45px)}}
+@keyframes r-bounce{0%{opacity:0;transform:translateY(30px)}55%{opacity:1;transform:translateY(-12px)}75%{transform:translateY(5px)}}
+@keyframes r-zoom{from{opacity:0;transform:scale(2.6)}}
+@keyframes r-flip{from{opacity:0;transform:rotateY(100deg)}}
+@keyframes r-slide{from{opacity:0;transform:translateX(40px)}}
+@keyframes r-spin{from{opacity:0;transform:rotate(-200deg) scale(0)}}
+#en.st-glow{text-shadow:0 0 8px var(--acc),0 0 22px var(--acc)}
+#en.st-neon{text-shadow:0 0 4px #fff,0 0 12px #4df3ff,0 0 28px #4df3ff;animation:neon 2.5s steps(1) infinite}
+@keyframes neon{0%,19%,23%,55%,59%,100%{opacity:1}20%,57%{opacity:.45}}
+#en.st-shadow{text-shadow:1px 1px 0 var(--acc),2px 2px 0 var(--acc),3px 3px 0 var(--acc),6px 7px 10px rgba(0,0,0,.5)}
+#en.st-outline .l i{color:transparent;-webkit-text-stroke:1px #fff}
+#en.st-marker .wd{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--acc) 75%,transparent) 58%)}
+.st-rainbow .l i{animation:rain-c 4s linear infinite;animation-delay:calc(var(--n)*-.12s)}
+@keyframes rain-c{0%,100%{color:#ff8a8a}20%{color:#ffd166}40%{color:#8ef0a0}60%{color:#6fd6ff}80%{color:#d5a0ff}}
+.st-shine .l i{animation:shine-c 3s linear infinite;animation-delay:calc(var(--n)*.05s)}
+@keyframes shine-c{8%{color:var(--acc);text-shadow:0 0 14px var(--acc)}18%{color:inherit;text-shadow:none}}
+.st-wave .l i{animation:wv 1.8s ease-in-out infinite;animation-delay:calc(var(--n)*.07s)}
+@keyframes wv{30%{transform:translateY(-7px)}60%{transform:none}}
+#en.st-pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);text-shadow:0 0 16px rgba(255,255,255,.6)}}
+.st-jelly .l i{animation:jl 2.6s ease infinite;animation-delay:calc(var(--n)*.05s)}
+@keyframes jl{10%{transform:scale(1.3,.75)}18%{transform:scale(.8,1.2)}28%{transform:none}}
 </style>
 </head>
 <body>
@@ -216,6 +250,8 @@ svg path+path{animation-duration:6s;animation-direction:alternate-reverse}
     <label>Color 1<input type="color" id="c1"></label>
     <label>Color 2<input type="color" id="c2"></label>
     <label>Accent color<input type="color" id="ac"></label>
+    <label>Date left ↔ right<input type="range" id="dx" min="40" max="380" step="1"></label>
+    <label>Date up ↕ down<input type="range" id="dy" min="18" max="256" step="1"></label>
     <label>Date color<input type="color" id="dc"></label>
     <label>Waves<input type="checkbox" id="waves"></label>
     <label>Aurora glow<input type="checkbox" id="aurora"></label>
@@ -233,10 +269,11 @@ svg path+path{animation-duration:6s;animation-direction:alternate-reverse}
     <label>Widget size<input type="range" id="scale" min="50" max="200" step="5"></label>
     <label>Text size<input type="range" id="size" min="70" max="200" step="5"></label>
     <label>Quote type<select id="cat"><option value="all">All</option><option value="focus">Focus</option><option value="calm">Calm</option><option value="growth">Growth</option></select></label>
-    <label>Effect<select id="part"><option value="none">None</option><option value="snow">Snow</option><option value="rain">Rain</option><option value="bubble">Bubbles</option><option value="leaf">Leaves</option><option value="heart">Hearts</option></select></label>
+    <label>Effect<select id="part"><option value="none">None</option><option value="snow">Snow</option><option value="rain">Rain</option><option value="bubble">Bubbles</option><option value="leaf">Leaves</option><option value="heart">Hearts</option><option value="confetti">Confetti</option><option value="sparkle">Sparkles</option><option value="petal">Petals</option></select></label>
     <label>Effect amount<input type="range" id="amount" min="5" max="60" step="5"></label>
     <label>Change animation<select id="trans"><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="slide">Slide</option><option value="flip">Flip</option></select></label>
-    <label>Typing speed<input type="range" id="speed" min="15" max="120" step="5"></label>
+    <label>Text style<select id="style"><option value="none">Normal</option><option value="glow">Glow</option><option value="neon">Neon blink</option><option value="rainbow">Rainbow</option><option value="shine">Shine</option><option value="wave">Wave</option><option value="pulse">Pulse</option><option value="jelly">Jelly</option><option value="shadow">3D shadow</option><option value="outline">Outline</option><option value="marker">Marker</option></select></label>
+    <label>Effect delay<input type="range" id="speed" min="15" max="120" step="5"></label>
     <label>Text color<input type="color" id="tc"></label>
     <label>Text align<select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
     <label>Italic text<input type="checkbox" id="italic"></label>
@@ -244,7 +281,7 @@ svg path+path{animation-duration:6s;animation-direction:alternate-reverse}
     <label>Day progress bar<input type="checkbox" id="prog"></label>
     <label>Timer minutes<input type="range" id="mins" min="5" max="60" step="5"></label>
     <label>Your name<input type="text" id="who" maxlength="20" placeholder="Shows a greeting"></label>
-    <label>Text effect<select id="reveal"><option value="type">Typing</option><option value="words">Words rise</option><option value="blur">Blur in</option><option value="none">None</option></select></label>
+    <label>Text effect<select id="reveal"><option value="words">Words rise</option><option value="type">Typing</option><option value="blur">Blur in</option><option value="letters">Letters fade</option><option value="drop">Drop</option><option value="bounce">Bounce</option><option value="zoom">Zoom</option><option value="flipin">Flip</option><option value="slidein">Slide</option><option value="spin">Spin</option><option value="none">None</option></select></label>
     <label>Moving gradient<input type="checkbox" id="flow"></label>
     <label>My photo<input type="file" id="file" accept="image/*"></label>
     <div class="thumbs" id="thumbs"></div>
@@ -297,7 +334,7 @@ const $=id=>document.getElementById(id);
 let i,day;
 
 const T=[["#231d57","#3b3384","#6a4a8c","#ff7a5f"],["#0b2447","#19376d","#2e6f8e","#7ee8d6"],["#4a1942","#893168","#d9704c","#ffd166"],["#0f2a1d","#1f4d36","#4f7a52","#f2c572"],["#191919","#202020","#2a2a2a","#e06c9f"],["#3a0d0d","#8c1c13","#d1603d","#ffe08a"],["#062c30","#05595b","#1aa39a","#ffd56b"],["#2b1055","#7597de","#d387c0","#ffe66d"],["#3e2723","#6d4c41","#a1887f","#ffcc80"],["#000428","#004e92","#00a8cc","#ff9f68"],["#1b1e2b","#1f2333","#242940","#f29e86"]];
-const D={photo:"",dim:"40",waves:"1",onlyMine:"0",dc:"#ff7a5f",aurora:"0",who:"",reveal:"words",flow:"0",bg:"",cat:"all",part:"none",amount:"25",trans:"fade",speed:"45",tc:"#ffffff",align:"center",italic:"0",glow:"1",prog:"1",mins:"25",theme:"0",scale:"100",size:"115",title:"TODAY'S THOUGHT",own:"",moon:"1",star:"1",useCustom:"0",c1:"#231d57",c2:"#6a4a8c",ac:"#ff7a5f",back:"#191919",font:"Georgia,serif",radius:"26",auto:"20",pin:"",ev:"",evd:"",onlyFav:"0",anim:"1",fx:"0",dateOn:"1"};
+const D={style:"none",dx:"210",dy:"241",photo:"",dim:"40",waves:"1",onlyMine:"0",dc:"#ff7a5f",aurora:"0",who:"",reveal:"words",flow:"0",bg:"",cat:"all",part:"none",amount:"25",trans:"fade",speed:"45",tc:"#ffffff",align:"center",italic:"0",glow:"1",prog:"1",mins:"25",theme:"0",scale:"100",size:"115",title:"TODAY'S THOUGHT",own:"",moon:"1",star:"1",useCustom:"0",c1:"#231d57",c2:"#6a4a8c",ac:"#ff7a5f",back:"#191919",font:"Georgia,serif",radius:"26",auto:"20",pin:"",ev:"",evd:"",onlyFav:"0",anim:"1",fx:"0",dateOn:"1"};
 const CHK={waves:'waves',onlyMine:'onlyMine',aurora:'aurora',flow:'flow',italic:'italic',glow:'glow',prog:'prog',moon:'moonOn',star:'starOn',useCustom:'useCustom',onlyFav:'onlyFav',anim:'anim',fx:'fx',dateOn:'dateOn'};
 const F=Object.keys(D).filter(k=>!CHK[k]&&k!=='pin'&&k!=='photo');
 
@@ -323,7 +360,7 @@ function apply(){
   c.classList.toggle('photo',!!pic);
   document.body.classList.toggle('flow',C.flow==="1"&&C.anim==="1"&&!C.bg&&!photos[C.photo]);
   document.body.style.background=document.documentElement.style.background=C.back;
-  $('date').style.background=C.dc;c.classList.toggle('nowaves',C.waves!=="1");c.classList.toggle('noaurora',C.aurora!=="1"||!!(photos[C.photo]||C.bg));document.querySelector('.top i').style.background=t[3];
+  $('date').style.background=C.dc;place();c.classList.toggle('nowaves',C.waves!=="1");c.classList.toggle('noaurora',C.aurora!=="1"||!!(photos[C.photo]||C.bg));document.querySelector('.top i').style.background=t[3];
   [['nomoon','moon'],['nostar','star'],['noanim','anim'],['nofx','fx'],['nodate','dateOn']].forEach(([n,k])=>c.classList.toggle(n,C[k]!=="1"));
   const k=C.size/100;
   $('en').style.fontFamily=C.font;
@@ -345,6 +382,9 @@ function particles(){
     if(C.part==="rain")css+=`width:1.5px;height:${10+z*10}px;background:#bcd4ff;animation-duration:${.8+z}s;`;
     if(C.part==="bubble")css+=`top:280px;width:${6+z*10}px;height:${6+z*10}px;border-radius:50%;border:1px solid #fff;animation-name:rise;`;
     if(C.part==="leaf")css+=`width:${7+z*6}px;height:${5+z*3}px;border-radius:100% 0;background:${z>.5?'#f2a65a':'#8ec07c'};`;
+    if(C.part==="confetti")css+=`width:${4+z*4}px;height:${7+z*5}px;background:hsl(${Math.random()*360},85%,65%);`;
+    if(C.part==="petal")css+=`width:${8+z*7}px;height:${8+z*7}px;border-radius:100% 0 100% 50%;background:#ffb7c5;`;
+    if(C.part==="sparkle"){p.textContent='✦';css+=`color:#ffe9a8;font-size:${8+z*11}px;`;}
     if(C.part==="heart"){p.textContent='♥';css+=`color:#ff8fab;font-size:${9+z*10}px;top:280px;animation-name:rise;`;}
     p.style.cssText=css;box.appendChild(p);}
 }
@@ -376,13 +416,14 @@ function show(){
   $('bn').textContent=C.lang==="both"?b:"";
   $('fav').textContent=favs.includes(a)?'♥':'♡';
   clearInterval(typer);en.classList.remove('blur');$('mid').style.animation='none';const md=$('mid');md.classList.add('reline');void md.offsetWidth;md.classList.remove('reline');en.style.height='';
-  en.textContent=main;let px=24*C.size/100;en.style.fontSize=px+'px';
+  const on=C.anim==="1",rv=on?C.reveal:'none',latin=!/[\u0900-\u0DFF\u0600-\u06FF]/.test(main);
+  en.textContent='';en.className='st-'+C.style+' rv-'+rv;let n=0;
+  main.split(' ').forEach((word,w)=>{const wd=document.createElement('span');wd.className='wd';
+    (latin?[...word]:[word]).forEach(ch=>{const l=document.createElement('span'),x=document.createElement('i');l.className='l';x.textContent=ch;
+      l.style.animationDelay=(rv==='words'?w*.12:n*C.speed/(rv==='type'?1000:1600))+'s';x.style.setProperty('--n',n);n++;l.appendChild(x);wd.appendChild(l)});
+    en.append(wd,' ')});
+  let px=24*C.size/100;en.style.fontSize=px+'px';
   while($('mid').offsetHeight>165&&px>10)en.style.fontSize=(--px)+'px';
-  if(C.anim!=="1"||C.reveal==="none")return;
-  if(C.reveal==="blur"){void en.offsetWidth;en.classList.add('blur');return;}
-  if(C.reveal==="words"){en.textContent='';main.split(' ').forEach((w,n)=>{const x=document.createElement('span');x.className='w';x.textContent=w;x.style.animationDelay=n*.12+'s';en.append(x,' ')});return;}
-  const g=[...new Intl.Segmenter().segment(main)].map(x=>x.segment);let n=0;en.style.height=en.offsetHeight+'px';en.textContent='';
-  typer=setInterval(()=>{n++;en.textContent=g.slice(0,n).join('');if(n>=g.length)clearInterval(typer);},+C.speed);
 }
 function next(){if(C.pin)return;$('mid').classList.add('out');setTimeout(()=>{i=(i+1)%Q.length;show();$('mid').classList.remove('out')},300)}
 function refresh(){
@@ -397,9 +438,9 @@ for(let k=0;k<8;k++){const f=document.createElement('span');f.className='fly';f.
 for(let k=0;k<16;k++){const s=document.createElement('span');s.className='star';const z=Math.random()*2+1;
 s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*65}%;animation-delay:${Math.random()*3}s`;$('card').appendChild(s);}
 
-const TABS={'🎨 Look':['theme','dc','waves','aurora','useCustom','c1','c2','ac','back','file','thumbs','dim','bg','flow','radius','scale','glow','prog'],
+const TABS={'🎨 Look':['theme','dx','dy','dc','waves','aurora','useCustom','c1','c2','ac','back','file','thumbs','dim','bg','flow','radius','scale','glow','prog'],
  '✍️ Text':['who','title','cat','nq','addq','own','onlyMine','onlyFav','font','size','tc','align','italic'],
- '✨ Effects':['reveal','speed','trans','part','amount','anim','fx','moonOn','starOn'],
+ '✨ Effects':['reveal','style','speed','trans','part','amount','anim','fx','moonOn','starOn'],
  '⏱ Tools':['auto','ev','evd','mins','dateOn']};
 const COL=['#3b3384','#2e6f8e','#d9704c','#4f7a52','#333333','#d1603d','#1aa39a','#d387c0','#a1887f','#00a8cc','#1f2333'];
 (function build(){
@@ -450,6 +491,18 @@ function addPhoto(file){
     C.photo=String(photos.length-1);store();apply();mark();if(!ok)alert('Photo could not be saved on this device. It will disappear after reload.');};
   img.onerror=()=>alert('This file could not be opened. Try a JPG or PNG photo.');img.src=url;
 }
+function place(){const p=$('date');p.style.left=C.dx+'px';p.style.top=C.dy+'px';}
+(function drag(){
+  const p=$('date');let on=false;
+  const move=e=>{if(!on)return;const r=$('card').getBoundingClientRect(),k=r.width/420,hw=p.offsetWidth/2,hh=p.offsetHeight/2;
+    C.dx=String(Math.round(Math.min(420-hw,Math.max(hw,(e.clientX-r.left)/k))));
+    C.dy=String(Math.round(Math.min(272-hh,Math.max(hh,(e.clientY-r.top)/k))));place();};
+  p.onpointerdown=e=>{on=true;p.setPointerCapture(e.pointerId);e.preventDefault()};
+  p.onpointermove=move;
+  p.onpointerup=p.onpointercancel=()=>{if(on){on=false;store()}};
+  p.onclick=e=>e.stopPropagation();
+  p.ondblclick=e=>{e.stopPropagation();C.dx=D.dx;C.dy=D.dy;place();store()};
+})();
 function mark(){thumbs();deco();document.querySelectorAll('.chips button').forEach((b,n)=>b.classList.toggle('on',String(n)===C.theme&&C.useCustom!=="1"));}
 function fill(){F.forEach(k=>$(k).value=C[k]);for(const k in CHK)$(CHK[k]).checked=C[k]==="1";link();mark();}
 function link(){const p=new URLSearchParams();for(const k in D)if(C[k]!==D[k])p.set(k,C[k]);$('link').value=location.href.split('#')[0]+(p.toString()?'#'+p:'');}
@@ -464,7 +517,7 @@ function addQuote(){const v=$('nq').value.trim();if(!v)return;$('own').value=($(
   $('addq').textContent='✓ Added ('+C.own.split('\n').filter(x=>x.trim()).length+')';setTimeout(()=>$('addq').textContent='＋ Add quote',1500);}
 $('addq').onclick=e=>{e.preventDefault();addQuote()};$('nq').onkeydown=e=>{if(e.key==='Enter')addQuote()};
 $('file').onchange=e=>{const f=e.target.files[0];if(f)addPhoto(f);e.target.value=''};
-$('rand').onclick=()=>{const r=id=>{const o=$(id).options;$(id).value=o[Math.random()*o.length|0].value};['theme','part','reveal','trans','font'].forEach(r);$('useCustom').checked=false;$('bg').value='';save()};
+$('rand').onclick=()=>{const r=id=>{const o=$(id).options;$(id).value=o[Math.random()*o.length|0].value};['theme','part','reveal','style','trans','font'].forEach(r);$('useCustom').checked=false;$('bg').value='';save()};
 $('reset').onclick=()=>{C={...D};store();fill();apply()};
 $('copy').onclick=()=>{copy($('link').value);$('copy').textContent='Copied ✓'};
 $('fav').onclick=e=>{e.stopPropagation();const q=Q[i][0];favs=favs.includes(q)?favs.filter(x=>x!==q):[...favs,q];$('fav').textContent=favs.includes(q)?'♥':'♡';if(favs.includes(q))burst('♥');store()};
